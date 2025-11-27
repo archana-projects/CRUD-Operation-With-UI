@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+<main class="container">    
+   {% with messages = get_flashed_messages(with_categories=true) %}
+   {% if messages %}
+     <div class="flashes">
+        {% for category, msg in messages %}
+         <div class="flash {{ category }}">{{ msg }}</div>
+         {% endfor %}
+     </div>
+   {% endif %}
+  {% endwith %} 
+
+  <h1>Admin Register</h1>
+  <form method="post" action="{{ url_for('admin_login')}}">
+    <div class="form-row">
+        <label for="title">Username</label>
+        <input type="text" name="username" class="input" value="{{ username}}">
+    </div>
+
+        <div class="form-row">
+        <label for="title">Password</label>
+        <input type="password" name="password" class="input" value="{{ password}}">
+    </div>
+
+    <div class="form-row">
+        <button type="submit" class="btn">Login</button>
+        <a class="btn btn-outline btn-danger" href="{{ url_for('admin_register') }}">Register</a>
+       
+    </div>
+  </form>
+ </main>
+</body>
+</html>
